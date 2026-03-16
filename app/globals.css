@@ -1,26 +1,216 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ─── Light mode (default) ─────────────────────────────────── */
+:root,
+[data-theme="light"] {
+  --bg: #F0F2F5;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F7F8FA;
+  --bg-hover: #EAECF0;
+  --border: #DDE1E7;
+  --border-strong: #BEC5D0;
+
+  --accent: #5046E4;
+  --accent-dim: #EEEDFB;
+  --accent-glow: rgba(80, 70, 228, 0.1);
+  --accent-hover: #3F35C7;
+
+  --text: #0D1117;
+  --text-muted: #5C6F85;
+  --text-subtle: #96A6BA;
+
+  --dot-color: #D4DBE5;
+
+  --critica: #DC2626;
+  --alta: #EA580C;
+  --media: #D97706;
+  --baixa: #059669;
+
+  --s-aberto: #5046E4;
+  --s-progresso: #2563EB;
+  --s-aguardando: #D97706;
+  --s-resolvido: #059669;
+  --s-fechado: #64748B;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ─── Dark mode ─────────────────────────────────────────────── */
+[data-theme="dark"] {
+  --bg: #0D1117;
+  --bg-surface: #161B22;
+  --bg-elevated: #1C2330;
+  --bg-hover: #21293A;
+  --border: #21262D;
+  --border-strong: #30363D;
+
+  --accent: #7C73E6;
+  --accent-dim: #1C1B35;
+  --accent-glow: rgba(124, 115, 230, 0.15);
+  --accent-hover: #9B94F0;
+
+  --text: #E6EDF3;
+  --text-muted: #8B949E;
+  --text-subtle: #3D444D;
+
+  --dot-color: #1A2130;
+
+  --critica: #F87171;
+  --alta: #FB923C;
+  --media: #FBBF24;
+  --baixa: #34D399;
+
+  --s-aberto: #7C73E6;
+  --s-progresso: #60A5FA;
+  --s-aguardando: #FBBF24;
+  --s-resolvido: #34D399;
+  --s-fechado: #6B7280;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Reset ─────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text);
+  font-family: var(--font-body), 'DM Sans', sans-serif;
+  min-height: 100vh;
+  line-height: 1.6;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-subtle); }
+
+/* ─── Font utilities ─────────────────────────────────────────── */
+.font-mono { font-family: var(--font-mono), 'JetBrains Mono', monospace; }
+.font-syne { font-family: var(--font-syne), 'Syne', sans-serif; }
+
+/* ─── Animations ─────────────────────────────────────────────── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.5); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in { animation: fade-in 0.25s ease forwards; }
+
+/* ─── Form elements ──────────────────────────────────────────── */
+input,
+textarea,
+select {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: var(--font-body), 'DM Sans', sans-serif;
+  font-size: 14px;
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-subtle);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+select option {
+  background: var(--bg-surface);
+  color: var(--text);
+}
+
+/* ─── Links ──────────────────────────────────────────────────── */
+a { color: inherit; text-decoration: none; }
+
+/* ─── Table ──────────────────────────────────────────────────── */
+table { width: 100%; border-collapse: collapse; }
+
+/* ─── Utility classes ────────────────────────────────────────── */
+.page-padding { padding: 2rem 2.5rem; }
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body), 'DM Sans', sans-serif;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 4px 12px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-weight: 500;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body), 'DM Sans', sans-serif;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+  border-color: var(--border-strong);
 }
